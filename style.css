@@ -527,6 +527,20 @@ a {
   }
 }
 
+.doc-notice {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+.doc-notice p {
+  margin: 0;
+}
+
 .doc h1 {
   margin: 0 0 18px;
   font-size: clamp(24px, 3.6vw, 30px);
