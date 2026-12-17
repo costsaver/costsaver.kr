@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://costsaver.kr/sitemap.xml
