@@ -52,6 +52,13 @@ a {
   text-decoration: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blue-400);
+  outline-offset: 3px;
+}
+
 /* Navigation */
 .site-nav {
   position: sticky;
@@ -112,12 +119,14 @@ a {
 .nav-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: 44px;
   background: var(--blue-600);
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
-  padding: 10px 14px;
+  padding: 10px 16px;
   border-radius: 12px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -231,9 +240,63 @@ a {
 .hero-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   justify-content: center;
   align-items: center;
+}
+
+.store-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 16px;
+  border-radius: var(--radius-btn);
+  background: var(--blue-600);
+  color: #ffffff;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.store-btn:hover {
+  background: var(--blue-500);
+  transform: translateY(-1px);
+}
+
+.hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-soft);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.hero-secondary-link:hover {
+  color: #ffffff;
+  text-decoration-color: var(--blue-400);
 }
 
 .btn-primary,
@@ -277,8 +340,9 @@ a {
   .hero {
     padding: 88px 24px 96px;
   }
-  .hero-actions {
-    flex-direction: row;
+  .store-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 560px;
   }
   .btn-primary,
   .btn-secondary {
@@ -497,7 +561,7 @@ a {
 }
 
 .start-desc {
-  margin: 0 auto;
+  margin: 0 auto 28px;
   max-width: 520px;
   font-size: 15px;
   color: var(--text-body);
